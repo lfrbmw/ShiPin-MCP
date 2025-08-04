@@ -1,0 +1,351 @@
+{
+  "openapi": "3.0.0",
+  "info": {
+    "title": "视频制作MCP API",
+    "description": "一个基于火山引擎方舟API的视频制作工具，提供文生图、文字生成语音、文生视频、图生视频等功能。",
+    "version": "1.0.0",
+    "contact": {
+      "name": "ShiPin MCP",
+      "url": "https://github.com/lfrbmw/ShiPin-MCP"
+    }
+  },
+  "servers": [
+    {
+      "url": "http://localhost:3000",
+      "description": "本地开发服务器"
+    }
+  ],
+  "paths": {
+    "/mcp/v1/tools": {
+      "post": {
+        "summary": "调用MCP工具",
+        "description": "调用指定的MCP工具执行操作",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "tool": {
+                    "type": "string",
+                    "description": "工具名称",
+                    "enum": ["text_to_image", "text_to_speech", "text_to_video", "image_to_video", "generate_video_content"]
+                  },
+                  "arguments": {
+                    "type": "object",
+                    "description": "工具参数"
+                  }
+                },
+                "required": ["tool", "arguments"]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "成功响应",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "result": {
+                      "type": "object",
+                      "description": "工具执行结果"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "请求错误",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "string",
+                      "description": "错误信息"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "服务器错误",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "string",
+                      "description": "错误信息"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/mcp/v1/resources/{resourceId}": {
+      "get": {
+        "summary": "获取资源",
+        "description": "获取指定ID的资源文件",
+        "parameters": [
+          {
+            "name": "resourceId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "资源ID"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "成功响应",
+            "content": {
+              "application/octet-stream": {
+                "schema": {
+                  "type": "string",
+                  "format": "binary"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "资源不存在",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "string",
+                      "description": "错误信息"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "服务器错误",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "string",
+                      "description": "错误信息"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/mcp/v1/manifest": {
+      "get": {
+        "summary": "获取MCP清单",
+        "description": "获取MCP服务器的清单信息",
+        "responses": {
+          "200": {
+            "description": "成功响应",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "schema_version": {
+                      "type": "string"
+                    },
+                    "name_for_human": {
+                      "type": "string"
+                    },
+                    "name_for_model": {
+                      "type": "string"
+                    },
+                    "description_for_human": {
+                      "type": "string"
+                    },
+                    "description_for_model": {
+                      "type": "string"
+                    },
+                    "auth": {
+                      "type": "object"
+                    },
+                    "api": {
+                      "type": "object"
+                    },
+                    "tools": {
+                      "type": "array",
+                      "items": {
+                        "type": "object"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "服务器错误",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "string",
+                      "description": "错误信息"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/health": {
+      "get": {
+        "summary": "健康检查",
+        "description": "检查服务器是否正常运行",
+        "responses": {
+          "200": {
+            "description": "服务器正常",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "status": {
+                      "type": "string",
+                      "enum": ["ok"]
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "TextToImageRequest": {
+        "type": "object",
+        "properties": {
+          "prompt": {
+            "type": "string",
+            "description": "图片描述文本"
+          },
+          "negative_prompt": {
+            "type": "string",
+            "description": "不希望出现在图片中的元素描述"
+          },
+          "width": {
+            "type": "integer",
+            "description": "图片宽度",
+            "default": 512
+          },
+          "height": {
+            "type": "integer",
+            "description": "图片高度",
+            "default": 512
+          }
+        },
+        "required": ["prompt"]
+      },
+      "TextToSpeechRequest": {
+        "type": "object",
+        "properties": {
+          "text": {
+            "type": "string",
+            "description": "需要转换为语音的文本"
+          },
+          "voice_id": {
+            "type": "string",
+            "description": "语音ID，用于指定音色"
+          },
+          "speed": {
+            "type": "number",
+            "description": "语速，范围0.5-2.0",
+            "default": 1.0
+          }
+        },
+        "required": ["text"]
+      },
+      "TextToVideoRequest": {
+        "type": "object",
+        "properties": {
+          "prompt": {
+            "type": "string",
+            "description": "视频描述文本"
+          },
+          "negative_prompt": {
+            "type": "string",
+            "description": "不希望出现在视频中的元素描述"
+          },
+          "duration": {
+            "type": "integer",
+            "description": "视频时长（秒）",
+            "default": 3
+          }
+        },
+        "required": ["prompt"]
+      },
+      "ImageToVideoRequest": {
+        "type": "object",
+        "properties": {
+          "image_url": {
+            "type": "string",
+            "description": "图片URL"
+          },
+          "prompt": {
+            "type": "string",
+            "description": "视频描述文本"
+          },
+          "duration": {
+            "type": "integer",
+            "description": "视频时长（秒）",
+            "default": 3
+          }
+        },
+        "required": ["image_url"]
+      },
+      "GenerateVideoContentRequest": {
+        "type": "object",
+        "properties": {
+          "topic": {
+            "type": "string",
+            "description": "视频主题"
+          },
+          "style": {
+            "type": "string",
+            "description": "视频风格，如'教育'、'娱乐'、'科技'等"
+          },
+          "duration": {
+            "type": "integer",
+            "description": "视频时长（秒）",
+            "default": 30
+          }
+        },
+        "required": ["topic"]
+      }
+    }
+  }
+}

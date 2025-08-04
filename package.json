@@ -1,0 +1,50 @@
+{
+  "name": "@lucianaib/shipin-mcp",
+  "version": "1.0.0",
+  "main": "index.js",
+  "scripts": {
+    "start": "node index.js",
+    "dev": "nodemon index.js",
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "prepublishOnly": "node scripts/prepublish.js"
+  },
+  "keywords": [
+    "mcp",
+    "video",
+    "ai",
+    "volcengine",
+    "text-to-image",
+    "text-to-speech",
+    "text-to-video"
+  ],
+  "author": "lucianaib",
+  "license": "MIT",
+  "description": "一个基于火山引擎方舟API和MCP协议的视频制作工具",
+  "dependencies": {
+    "@volcengine/openapi": "^1.30.2",
+    "axios": "^1.11.0",
+    "dotenv": "^17.2.1",
+    "express": "^5.1.0"
+  },
+  "devDependencies": {
+    "nodemon": "^3.0.1"
+  },
+  "bin": {
+    "shipin-mcp": "./bin/cli.js"
+  },
+  "files": [
+    "bin",
+    "src",
+    "index.js",
+    "README.md",
+    "LICENSE"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/lfrbmw/ShiPin-MCP.git"
+  },
+  "bugs": {
+    "url": "https://github.com/lfrbmw/ShiPin-MCP/issues"
+  },
+  "homepage": "https://github.com/lfrbmw/ShiPin-MCP#readme"
+}

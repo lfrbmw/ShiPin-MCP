@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ShiPin MCP - 视频制作工具</title>
+    <style>
+        body {
+            font-family: 'PingFang SC', 'Microsoft YaHei', sans-serif;
+            line-height: 1.6;
+            color: #333;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        h1 {
+            color: #1a73e8;
+            border-bottom: 2px solid #1a73e8;
+            padding-bottom: 10px;
+        }
+        h2 {
+            color: #1a73e8;
+            margin-top: 30px;
+        }
+        .feature {
+            background-color: #f5f5f5;
+            border-left: 4px solid #1a73e8;
+            padding: 15px;
+            margin: 20px 0;
+            border-radius: 0 4px 4px 0;
+        }
+        .feature h3 {
+            margin-top: 0;
+            color: #1a73e8;
+        }
+        pre {
+            background-color: #f5f5f5;
+            padding: 15px;
+            border-radius: 4px;
+            overflow-x: auto;
+        }
+        code {
+            font-family: Consolas, Monaco, 'Andale Mono', monospace;
+        }
+        .btn {
+            display: inline-block;
+            background-color: #1a73e8;
+            color: white;
+            padding: 10px 20px;
+            text-decoration: none;
+            border-radius: 4px;
+            margin-top: 20px;
+            font-weight: bold;
+        }
+        .btn:hover {
+            background-color: #0d47a1;
+        }
+        footer {
+            margin-top: 50px;
+            border-top: 1px solid #ddd;
+            padding-top: 20px;
+            color: #666;
+            font-size: 0.9em;
+        }
+    </style>
+</head>
+<body>
+    <h1>ShiPin MCP - 视频制作工具</h1>
+    <p>一个基于火山引擎方舟API和MCP（Model Context Protocol）协议的AI工具服务器，专注于视频制作领域，提供一系列强大的多模态内容生成工具。</p>
+    
+    <h2>功能特性</h2>
+    
+    <div class="feature">
+        <h3>文生图</h3>
+        <p>根据文本描述生成高质量图片，支持自定义尺寸和负面提示词。</p>
+    </div>
+    
+    <div class="feature">
+        <h3>文字生成语音</h3>
+        <p>根据文字生成自然流畅的TTS语音播报，支持调整语速和选择不同音色。</p>
+    </div>
+    
+    <div class="feature">
+        <h3>文生视频</h3>
+        <p>根据文本描述生成视频内容，可自定义视频时长和风格。</p>
+    </div>
+    
+    <div class="feature">
+        <h3>图生视频</h3>
+        <p>基于图片和文本描述生成动态视频，为静态图片赋予生命力。</p>
+    </div>
+    
+    <div class="feature">
+        <h3>一键式视频内容生成</h3>
+        <p>为指定主题生成包含详细信息、图片、语音解说和视频的完整短视频，极大简化视频创作流程。</p>
+    </div>
+    
+    <h2>API文档</h2>
+    <p>完整的API文档可在以下链接查看：</p>
+    <a href="/openapi.json" class="btn">查看API文档</a>
+    
+    <h2>示例代码</h2>
+    <pre><code>// 调用文本生成图片API
+fetch('/mcp/v1/tools', {
+  method: 'POST',
+  headers: {
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    tool: 'text_to_image',
+    arguments: {
+      prompt: '一只可爱的小猫在草地上玩耍',
+      negative_prompt: '模糊，低质量',
+      width: 512,
+      height: 512
+    }
+  })
+})
+.then(response => response.json())
+.then(data => console.log(data));</code></pre>
+
+    <h2>在MCP客户端中使用</h2>
+    <p>本工具可以在支持MCP协议的客户端中使用，如CodeBuddy、Cursor等。只需安装并连接到MCP服务器即可使用所有功能。</p>
+    
+    <footer>
+        <p>© 2025 ShiPin MCP. 由 <a href="https://github.com/lfrbmw/ShiPin-MCP">@lucianaib</a> 开发。</p>
+    </footer>
+</body>
+</html>
